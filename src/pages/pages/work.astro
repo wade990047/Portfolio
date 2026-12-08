@@ -1,0 +1,7 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {works} from '../../lib/content';
+import {workURL,url} from '../../lib/shared';
+const mapping=Object.fromEntries(works.flatMap(w=>[w.id,...w.legacyIds||[]].map(id=>[id,workURL(w.id)])));
+---
+<Layout title="尋找作品" active="works" canonical={url('pages/works.html')}><div class="wrap legacy-page"><h1 data-legacy-heading>作品已移至獨立頁面</h1><p data-legacy-message>正在尋找對應作品。若沒有自動開啟，請從下方選擇作品。</p><ul>{works.map(w=><li><a href={workURL(w.id)}>{w.title}</a></li>)}</ul><a class="button" href={url('pages/works.html')}>所有作品</a><script type="application/json" id="legacy-mapping" set:html={JSON.stringify(mapping)}/></div></Layout>

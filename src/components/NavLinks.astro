@@ -1,0 +1,19 @@
+---
+import {categories,url} from '../lib/shared';
+interface Props {active?:string}
+const {active=''}=Astro.props;
+---
+<a href={url()} aria-current={active==='home'?'page':undefined}>首頁</a>
+<details class="nav-dropdown" data-nav="works">
+  <summary aria-current={active==='works'?'page':undefined}>過往作品 <span aria-hidden="true">⌄</span></summary>
+  <div class="dropdown"><a href={url('pages/works.html')}>所有作品</a>{Object.entries(categories).map(([key,label])=><a href={url(`pages/works.html?category=${key}`)}>{label}</a>)}</div>
+</details>
+<a href={url('pages/about.html')} aria-current={active==='about'?'page':undefined}>關於我</a>
+<details class="nav-dropdown" data-nav="partners">
+  <summary aria-current={active==='partners'?'page':undefined}>長期合作 <span aria-hidden="true">⌄</span></summary>
+  <div class="dropdown"><a href={url('pages/partners.html?category=creators')}>個人創作者</a><a href={url('pages/partners.html?category=illustrators')}>繪師</a></div>
+</details>
+<details class="nav-dropdown" data-nav="tools">
+  <summary>工具網站 <span aria-hidden="true">⌄</span></summary>
+  <div class="dropdown"><a href="https://wade990047.github.io/booth_checkout/" target="_blank" rel="noopener noreferrer">小攤日常 <span aria-label="另開外部網站">↗</span></a></div>
+</details>

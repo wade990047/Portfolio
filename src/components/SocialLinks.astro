@@ -1,0 +1,5 @@
+---
+import {socials} from '../data/socials.json';
+import Icon from './Icon.astro';
+---
+<nav class="social-links" aria-label="個人社群連結">{socials.map(([key,name,href])=><a href={href} aria-label={`${name}${key!=='email'?'（另開分頁）':''}`} title={name} target={key==='email'?undefined:'_blank'} rel={key==='email'?undefined:'noopener noreferrer'}><Icon name={key}/></a>)}</nav>

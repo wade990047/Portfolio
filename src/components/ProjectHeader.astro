@@ -1,0 +1,15 @@
+---
+import type {Work} from '../lib/types';
+import {categories,url} from '../lib/shared';
+import {myRoles} from '../lib/content';
+interface Props {work:Work}
+const {work:w}=Astro.props;const roles=myRoles(w);
+---
+<header class="project-header">
+  <a class="back-link" data-back-to-works href={url('pages/works.html')}>← 返回作品列表</a>
+  <p class="section-note">{w.kind||categories[w.category]}</p><h1>{w.title}</h1>
+  <div class="project-intro"><div><p class="lead">{w.description}</p>{roles.length>0&&<p class="my-role"><span>我的工作</span>{roles.join('、')}</p>}</div>
+    <dl class="facts"><div><dt>分類</dt><dd><a href={url(`pages/works.html?category=${w.category}`)}>{categories[w.category]}</a></dd></div>{w.date&&<div><dt>{w.dateLabel||(w.category==='events'?'活動日期':'完成時間')}</dt><dd class="date">{w.date}</dd></div>}{w.location&&<div><dt>活動地點</dt><dd>{w.location}</dd></div>}{w.collaborators?<div><dt>合作</dt><dd>{w.collaborators}</dd></div>:w.client&&<div><dt>{w.category==='events'?'主辦單位':'委託人'}</dt><dd>{w.client}</dd></div>}</dl>
+  </div>
+  {w.url&&<a class="button" href={w.url} target="_blank" rel="noopener noreferrer">開啟小攤日常 ↗</a>}
+</header>

@@ -1,0 +1,12 @@
+---
+import type {VideoData} from '../lib/types';
+import {size} from '../lib/content';
+import {url} from '../lib/shared';
+interface Props {video:VideoData;primary?:boolean}
+const {video,primary=false}=Astro.props;const dim=size(video.src);
+---
+<figure class="video-block" data-player data-primary={primary?'true':undefined}>
+  <video controls controlslist="nodownload" playsinline preload="none" poster={video.poster?url(video.poster):undefined} width={dim.width||1920} height={dim.height||1080} aria-label={video.label} draggable="false"><source src={url(video.src)} type="video/mp4"/></video>
+  <figcaption><span>{video.label}</span>{video.date&&<span class="date">{video.date}</span>}</figcaption>
+  <div class="video-feedback"><p data-video-status aria-live="polite"></p><button type="button" data-video-action hidden>播放影片</button></div>
+</figure>

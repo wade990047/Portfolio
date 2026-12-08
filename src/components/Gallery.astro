@@ -1,0 +1,8 @@
+---
+import type {ImageData} from '../lib/types';
+import {size} from '../lib/content';
+import {url} from '../lib/shared';
+interface Props {images?:ImageData[];title?:string}
+const {images=[],title}=Astro.props;
+---
+{images.length>0&&<section class="gallery-section">{title&&<h2>{title}</h2>}<div class="gallery">{images.map(im=>{const dim=size(im.src);return <figure><img src={url(im.src)} alt={im.alt||im.caption||'作品圖片'} width={dim.width||960} height={dim.height||540} loading="lazy" draggable="false"/><figcaption>{im.photographer?`攝影：${im.photographer}`:im.caption}</figcaption></figure>;})}</div></section>}

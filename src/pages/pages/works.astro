@@ -1,0 +1,10 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WorkFilter from '../../components/WorkFilter';
+import ContactCTA from '../../components/ContactCTA.astro';
+import {works,cardData} from '../../lib/content';
+import {url} from '../../lib/shared';
+---
+<Layout title="過往作品" active="works" canonical={url('pages/works.html')}>
+  <div class="wrap"><header class="page-header"><h1>過往作品</h1><p>從畫面裡的想像，到舞台上的相遇。</p></header><WorkFilter works={works.map(cardData)} client:load/><ContactCTA/></div>
+</Layout>

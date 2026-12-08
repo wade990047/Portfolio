@@ -1,0 +1,14 @@
+---
+import type {Partner} from '../lib/types';
+import {data,size} from '../lib/content';
+import {url} from '../lib/shared';
+import Icon from './Icon.astro';
+interface Props {partner:Partner}
+const {partner:p}=Astro.props;const dim=size(p.avatar);
+const tags=[...p.tags].sort((a,b)=>{const ai=data.partnerTagOrder.indexOf(a),bi=data.partnerTagOrder.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi);});
+---
+<article class="partner-row" data-partner-category={p.category}>
+  <div class="partner-avatar"><img src={url(p.avatar)} alt={`${p.name}的頭像`} width={dim.width||120} height={dim.height||120} loading="lazy" draggable="false"/></div>
+  <div class="partner-copy"><h2>{p.name}</h2><ul class="tags" aria-label="專長">{tags.map(tag=><li>{tag}</li>)}</ul></div>
+  <nav class="partner-links" aria-label={`${p.name}的社群`}>{p.links.map(link=><a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}的${link.label}（另開分頁）`} title={link.label}><Icon name={link.platform}/><span class="external-mark" aria-hidden="true">↗</span></a>)}</nav>
+</article>

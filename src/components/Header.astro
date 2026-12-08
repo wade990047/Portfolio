@@ -1,0 +1,13 @@
+---
+import {url} from '../lib/shared';
+import NavLinks from './NavLinks.astro';
+import MobileMenu from './MobileMenu.astro';
+interface Props {active?:string}
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={url()} aria-label="龍沁 LONGCHIN 首頁"><img src={url('assets/brand-lifebuoy.png')} width="40" height="40" alt="" draggable="false"/><span>龍沁 <small translate="no">LONGCHIN</small></span></a>
+    <nav class="desktop-nav" aria-label="主要導覽"><NavLinks active={Astro.props.active}/></nav>
+    <MobileMenu active={Astro.props.active}/>
+  </div>
+</header>

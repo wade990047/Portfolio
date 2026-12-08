@@ -1,0 +1,8 @@
+---
+import {email} from '../lib/shared';
+import Icon from './Icon.astro';
+---
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div><p class="section-note">影像委託・創作合作</p><h2 id="contact-title">下一個畫面，<br/>一起完成。</h2></div>
+  <div class="contact-actions"><a class="button" href={`mailto:${email}`}>洽談合作 <Icon name="external"/></a><a class="email-link" href={`mailto:${email}`}>{email}</a><button class="text-button" type="button" data-copy-email>複製信箱</button><p class="copy-status" aria-live="polite"></p></div>
+</section>

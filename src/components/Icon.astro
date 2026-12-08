@@ -1,0 +1,7 @@
+---
+import { icons } from '../data/socials.json';
+interface Props {name?:string}
+const {name='arrow'}=Astro.props;
+const paths:Record<string,string>={...icons,arrow:'<path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/>',external:'<path d="M14 4h6v6m0-6L10 14M10 4H4v16h16v-6" fill="none" stroke="currentColor" stroke-width="1.5"/>'};
+---
+<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor" set:html={paths[name]||paths.external}/>

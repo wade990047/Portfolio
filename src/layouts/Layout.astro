@@ -1,0 +1,29 @@
+---
+import Header from '../components/Header.astro';
+import MotionPreferences from '../components/MotionPreferences.astro';
+import {url,site} from '../lib/shared';
+import '../styles/site.css';
+interface Props {title:string;description?:string;image?:string;canonical?:string;active?:string}
+const {title,description='龍沁 LONGCHIN 的動態影像、音樂 PV 與跨媒介原創企劃作品集。',image='assets/avatar.webp',canonical=Astro.url.pathname,active}=Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="theme-color" content="#111714"/>
+    <title>{title}｜龍沁 LONGCHIN</title><meta name="description" content={description}/>
+    <link rel="canonical" href={new URL(canonical,site).href}/>
+    <meta property="og:type" content="website"/><meta property="og:locale" content="zh_TW"/>
+    <meta property="og:title" content={`${title}｜龍沁 LONGCHIN`}/><meta property="og:description" content={description}/>
+    <meta property="og:url" content={new URL(canonical,site).href}/><meta property="og:image" content={site+url(image)}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <link rel="icon" href={url('assets/brand-lifebuoy.png')}/>
+    <script is:inline>try{if(localStorage.getItem('longchin-motion-v1')==='paused')document.documentElement.dataset.motion='paused';}catch{}document.documentElement.dataset.js='true';</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至主要內容</a><Header active={active}/>
+    <main id="main" tabindex="-1"><slot/></main>
+    <footer class="site-footer wrap"><a class="footer-brand" href={url()}>龍沁 LONGCHIN</a><span>動態影像與原創企劃</span><MotionPreferences/><small class="footer-rights">© 2026 LONGCHIN · 作品與素材版權歸各權利人所有</small></footer>
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

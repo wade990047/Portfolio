@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import WorkCard from '../../components/WorkCard';
+import {works,cardData,size} from '../../lib/content';
+import {url} from '../../lib/shared';
+const dim=size('assets/avatar.webp');
+const selected=['work-27','work-28','work-16'].map(id=>works.find(w=>w.id===id)!).filter(Boolean);
+---
+<Layout title="關於我" active="about" canonical={url('pages/about.html')}>
+  <div class="wrap"><section class="about-header"><div class="about-profile"><div class="about-portrait"><img src={url('assets/avatar.webp')} width={dim.width||350} height={dim.height||350} alt="龍沁的花圈頭像" draggable="false" fetchpriority="high"/></div><SocialLinks/></div><div class="about-intro"><p class="section-note">關於我</p><h1>龍沁 <small translate="no">LONGCHIN</small></h1><p class="lead">動態影像設計與原創企劃。</p><p>喜歡將音樂、文字和圖像串聯起來，透過節奏、轉場與畫面編排，讓故事有了流動的方式。</p><p>我的創作涵蓋 PV 動畫、短影音宣傳、角色故事與舞台企劃，也參與活動演出。從分鏡與剪輯到協作統籌，我在意每個細節如何共同構成完整的觀看體驗。</p></div></section>
+    <section class="section capabilities"><h2>我的創作範圍</h2><div><article><h3>動態影像</h3><p>PV、MV、文字動畫與 Motion Graphics。透過剪輯與畫面編排，讓音樂的節奏成為可觀看的影像。</p></article><article><h3>原創企劃</h3><p>故事與角色服裝設定、分鏡規劃、跨媒介統籌。從想法出發，連結不同創作者的專長。</p></article><article><h3>演出與宣傳</h3><p>舞台企劃、活動演出與短影音宣傳。把畫面延伸到現場，也將相遇留成紀錄。</p></article></div></section>
+    <section class="section"><div class="section-heading"><h2>從作品認識我</h2><a class="text-link" href={url('pages/works.html')}>所有作品 →</a></div><div class="work-grid">{selected.map(w=><WorkCard work={cardData(w)}/>)}</div></section><ContactCTA/>
+  </div>
+</Layout>

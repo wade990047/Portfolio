@@ -1,0 +1,5 @@
+---
+import type {CreditGroup} from '../lib/types';
+interface Props {groups:CreditGroup[]}
+---
+{Astro.props.groups.some(g=>g.rows.length>0)&&<section class="credits" id="credits"><h2>合作與署名</h2><div class="credit-groups">{Astro.props.groups.filter(g=>g.rows.length).map(g=><div>{g.title&&<h3>{g.title}</h3>}<dl class="facts">{g.rows.map(r=><div><dt>{r.role}</dt><dd>{r.names.join('、')}</dd></div>)}</dl></div>)}</div></section>}

@@ -1,0 +1,12 @@
+---
+import NavLinks from './NavLinks.astro';
+interface Props {active?:string}
+---
+<details class="mobile-menu" id="mobile-menu">
+  <summary aria-controls="mobile-navigation">選單 <span aria-hidden="true">＋</span></summary>
+  <nav id="mobile-navigation" aria-label="手機主要導覽">
+    <div class="mobile-menu-heading"><span>探索我的創作</span><button type="button" data-close-menu>關閉 ×</button></div>
+    <NavLinks active={Astro.props.active}/>
+    <a class="menu-contact" href="mailto:wade990047@gmail.com">洽談合作 ↗</a>
+  </nav>
+</details>
